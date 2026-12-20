@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 120,
+            "command": "grep -qs ai-rules/hooks/sync.mjs \"$HOME/.claude/settings.json\" && [ -d \"$HOME/ai-rules\" ] && exit 0; [ -d \"$HOME/ai-rules\" ] || git clone --quiet \"git@github.com:ghasemel/ai-rules.git\" \"$HOME/ai-rules\"; node \"$HOME/ai-rules/setup.mjs\" && node \"$HOME/ai-rules/hooks/sync.mjs\" start",
+            "statusMessage": "Checking the shared rules..."
+          }
+        ]
+      }
+    ]
+  }
+}
